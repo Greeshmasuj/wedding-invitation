@@ -87,11 +87,7 @@ window.WEDDING_CONFIG = {
   },
 
   /* ---------- Cherished moments (add more entries as you like) ---------- */
-  moments: [
-    { photo: "assets/moments/m_3.jpg", caption: "", date: "" },
-    { photo: "assets/moments/m_1.jpeg", caption: "", date: "" },
-    { photo: "assets/moments/m_5.jpg", caption: "", date: "" },
-  ],
+  moments: [],   // single photos removed; the m_7 strip is shown in the page instead
 
   /* ---------- Guestbook limits (keep in sync with firestore.rules) ---------- */
   limits: { message: 500 },

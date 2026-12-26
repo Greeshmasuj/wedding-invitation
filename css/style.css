@@ -2538,3 +2538,7 @@ footer.footer::before { background: none !important; content: none !important; }
   .moment-strip.phone-only { display: block; margin: 14px 0 0; }
   .moment-strip img { display: block; width: 100%; height: auto; }
 }
+
+/* ===== Cherished Moments: the m_7 strip, shown on phone and desktop ===== */
+.moment-strip { margin: clamp(28px, 5vh, 48px) auto 0; max-width: 1000px; }
+.moment-strip img { display: block; width: 100%; height: auto; border-radius: 0; }
