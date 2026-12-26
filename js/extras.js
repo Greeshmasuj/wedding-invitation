@@ -56,3 +56,21 @@
     hero.appendChild(s);
   }
 })();
+
+/* Home names: split into letters so each one can animate in turn */
+(function nameLetters() {
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  let i = 0;
+  document.querySelectorAll(".hero .names > span").forEach((span) => {
+    const text = span.textContent;
+    span.textContent = "";
+    [...text].forEach((ch) => {
+      const l = document.createElement("span");
+      l.className = "ch";
+      l.setAttribute("aria-hidden", "true");
+      l.style.setProperty("--i", i++);
+      l.textContent = ch;
+      span.appendChild(l);
+    });
+  });
+})();

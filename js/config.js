@@ -13,7 +13,7 @@ window.WEDDING_CONFIG = {
       first: "Sujeesh",
       full: "Sujeesh B",
       job: "Engineer",
-      intro: "Son of Babu B & Sushama P",
+      intro: "Son of Sri. Babu B & Smt. Sushama P",
       address: "Gokulam, Sarkara, Chirayinkeezhu PO",
       photo: "assets/groom.jpeg",
     },
@@ -21,7 +21,7 @@ window.WEDDING_CONFIG = {
       first: "Greeshma",
       full: "Greeshma Biju R",
       job: "Engineer",
-      intro: "Daughter of Biju Karthikeyan & Radhika Prasannan",
+      intro: "Daughter of Sri. Biju Karthikeyan & Smt. Radhika Prasannan",
       address: "Kochuveedu, Poovanpara, Alamcode PO",
       photo: "assets/bride.jpg",
     },
@@ -52,12 +52,12 @@ window.WEDDING_CONFIG = {
     groom: {
       title: "Groom's Family",
       photo: "assets/groom.jpeg",
-      parents: "Babu B & Sushama P",
+      parents: "Sri. Babu B & Smt. Sushama P",
       address: "Gokulam, Sarkara, Chirayinkeezhu PO",
       tree: [
         { label: "", people: [
-          { name: "Babu B", relation: "Father", photo: "assets/groom_father.jpeg" },
-          { name: "Sushama P", relation: "Mother", photo: "assets/groom_mother.jpeg" },
+          { name: "Sri. Babu B", relation: "Father", photo: "assets/groom_father.jpeg" },
+          { name: "Smt. Sushama P", relation: "Mother", photo: "assets/groom_mother.jpeg" },
         ]},
         { label: "Siblings", people: [
           { name: "Sujeesh B", relation: "Groom", you: true },
@@ -68,12 +68,12 @@ window.WEDDING_CONFIG = {
     bride: {
       title: "Bride's Family",
       photo: "assets/bride.jpg",
-      parents: "Biju Karthikeyan & Radhika Prasannan",
+      parents: "Sri. Biju Karthikeyan & Smt. Radhika Prasannan",
       address: "Kochuveedu, Poovanpara, Alamcode PO",
       tree: [
         { label: "", people: [
-          { name: "Biju Karthikeyan", relation: "Father", photo: "assets/bride_father.jpg" },
-          { name: "Radhika Prasannan", relation: "Mother", photo: "assets/bride_mom.jpeg" },
+          { name: "Sri. Biju Karthikeyan", relation: "Father", photo: "assets/bride_father.jpg" },
+          { name: "Smt. Radhika Prasannan", relation: "Mother", photo: "assets/bride_mom.jpeg" },
         ]},
         { label: "Siblings", people: [
           { name: "Greeshma Biju R", relation: "Bride", you: true },

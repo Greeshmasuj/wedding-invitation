@@ -2621,17 +2621,6 @@ body.intro-pending .hero *, body.intro-pending .hero *::before, body.intro-pendi
 @keyframes op-center-out { to { opacity: 0; transform: scale(1.08); filter: blur(10px); } }
 .opening.split { animation: op-lift 1.3s cubic-bezier(.7, 0, .2, 1) .5s forwards; }
 @keyframes op-lift { to { transform: translateY(-100%); } }
-.opening.split::after {
-  content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 2px; pointer-events: none;
-  background: linear-gradient(90deg, transparent, #e8c46a 30%, #fff3c4 50%, #e8c46a 70%, transparent);
-  box-shadow: 0 0 34px 8px rgba(232, 196, 106, .45);
-  animation: op-sweep 1.2s ease-in-out .45s forwards;
-}
-@keyframes op-sweep {
-  0% { opacity: 0; transform: scaleX(.2); }
-  25% { opacity: 1; transform: scaleX(1); }
-  100% { opacity: 1; transform: scaleX(1) translateY(-30vh); }
-}
 
 /* Home: the eyebrow lines open up with letter spacing, and the names glow in turn */
 .hero .eyebrow-light { animation: eyebrow-open 1.6s cubic-bezier(.22, 1, .36, 1) .3s both; }
@@ -2662,3 +2651,18 @@ body.intro-pending .hero *, body.intro-pending .hero *::before, body.intro-pendi
   .spark, .hero .names, .opening.split, .opening.split .op-center, .opening.split::after { animation: none !important; }
   .opening.split { transform: translateY(-100%); }
 }
+
+/* Home names: each letter rises in, flips and flashes gold, one after another */
+.hero .names > span { animation: none; }
+.hero .names .ch {
+  display: inline-block; opacity: 0; transform-origin: 50% 100%;
+  animation: ch-in 1s cubic-bezier(.22, 1, .36, 1) forwards;
+  animation-delay: calc(.5s + var(--i) * 70ms);
+}
+@keyframes ch-in {
+  0% { opacity: 0; transform: translateY(.45em) rotateX(-80deg); filter: blur(6px); text-shadow: 0 0 0 transparent; }
+  60% { opacity: 1; text-shadow: 0 0 22px rgba(255, 200, 90, .9); }
+  100% { opacity: 1; transform: none; filter: blur(0); text-shadow: 0 0 10px rgba(255, 170, 60, .35); }
+}
+@media (prefers-reduced-motion: reduce) { .hero .names .ch { animation: none !important; opacity: 1; } }
+
