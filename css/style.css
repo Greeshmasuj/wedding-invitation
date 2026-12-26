@@ -2603,3 +2603,9 @@ footer.footer::before { background: none !important; content: none !important; }
   .story-oval::before, .moment-strip::after, .muh-heading { animation: none !important; }
   .ripple { display: none; }
 }
+
+/* Our Story: let the turning ring show outside the photo; the photo keeps its oval shape */
+.story-oval { overflow: visible; }
+.story-oval img { border-radius: 50%; }
+.story-oval::before { inset: -14px; border: 2px dashed rgba(184, 134, 47, .7); z-index: 0; }
+.story-oval img { position: relative; z-index: 1; }
