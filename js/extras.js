@@ -282,7 +282,6 @@ function firework(x, y, n = 18) {
       <button class="film-skip" type="button">Skip</button>
       <div class="film-end">
         <p class="film-end-line">Finally together</p>
-        <button class="go-btn" type="button" data-next="#couple" data-fx="hearts">Meet the couple</button>
       </div>`;
     document.body.appendChild(scr);
     document.body.style.overflow = "hidden";
@@ -305,8 +304,6 @@ function firework(x, y, n = 18) {
     skipBtn.addEventListener("click", (e) => { e.stopPropagation(); video.pause(); finish(); });
     video.addEventListener("ended", finish);
     video.addEventListener("error", finish);
-    // The Meet button closes the film; the shared handler below scrolls to the couple
-    endBox.querySelector(".go-btn").addEventListener("click", close);
     requestAnimationFrame(() => scr.classList.add("on"));
     // The film is muted, so it can start without a fresh tap
     const p = video.play();
