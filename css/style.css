@@ -2670,3 +2670,44 @@ body:not(.intro-pending) .hero .names > span:nth-child(3) { animation-delay: 1.3
 .hero .names .ch { animation: none; opacity: 1; }
 @media (prefers-reduced-motion: reduce) { .hero .names > span { animation: none !important; } body .hero .names { visibility: visible !important; } }
 
+
+/* ===== Interactive touches (phone, tablet and desktop) ===== */
+.burst-dot {
+  position: fixed; z-index: 900; pointer-events: none; width: 6px; height: 6px; margin: -3px 0 0 -3px;
+  border-radius: 50%; background: #f7d98b; box-shadow: 0 0 10px 2px rgba(247, 217, 139, .8);
+  animation: burst-out .9s cubic-bezier(.2, .7, .2, 1) forwards;
+}
+.burst-dot.burst-char {
+  width: auto; height: auto; margin: 0; background: none; box-shadow: none; border-radius: 0;
+  font-size: 1rem; color: #f7d98b; transform: translate(-50%, -50%);
+}
+.burst-dot.heart { color: #e88a9a; }
+@keyframes burst-out {
+  0% { opacity: 1; transform: translate(0, 0) scale(.6); }
+  100% { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(1.3); }
+}
+.burst-dot.burst-char { animation-name: burst-char-out; }
+@keyframes burst-char-out {
+  0% { opacity: 1; transform: translate(-50%, -50%) scale(.6); }
+  100% { opacity: 0; transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(1.3); }
+}
+
+/* Countdown number flip on tap */
+.countdown strong.spin { display: inline-block; animation: num-spin .7s cubic-bezier(.2, .8, .2, 1); }
+@keyframes num-spin { from { transform: rotateX(0); } to { transform: rotateX(360deg); } }
+
+/* Sparkle trail (mouse only) */
+.trail-dot {
+  position: fixed; z-index: 880; pointer-events: none; width: 5px; height: 5px; margin: -2px 0 0 -2px;
+  border-radius: 50%; background: #e8c46a; box-shadow: 0 0 8px 2px rgba(232, 196, 106, .6);
+  animation: trail-fade .7s ease-out forwards;
+}
+@keyframes trail-fade { from { opacity: .9; transform: scale(1); } to { opacity: 0; transform: scale(.2) translateY(6px); } }
+
+/* Photos and buttons follow the pointer smoothly */
+.couple-photo img, .story-oval img, .vb-media img, .moment-strip img { transition: transform .25s ease-out; }
+.btn, .couple-btn, .vb-btn { transition: transform .25s ease-out, background-color .3s ease, color .3s ease, box-shadow .3s ease; }
+
+@media (prefers-reduced-motion: reduce) {
+  .burst-dot, .trail-dot, .countdown strong.spin { animation: none !important; display: none; }
+}

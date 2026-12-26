@@ -74,3 +74,114 @@
     });
   });
 })();
+
+/* ==============================================================
+   Interactive touches (phone, tablet and desktop).
+   Set any flag to false to turn that touch off.
+   ============================================================== */
+(function interactive() {
+  const TOUCH = {
+    tapBurst: true,     // gold sparkles burst from wherever the visitor taps
+    countdownSpin: true,// tap a countdown number to flip it
+    heartBurst: true,   // tap the wedding date or the footer names for a burst of hearts
+    tilt: true,         // photos tilt toward the pointer (mouse only)
+    magnetic: true,     // buttons lean toward the pointer (mouse only)
+    trail: true,        // a sparkle trail follows the mouse (mouse only)
+  };
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const fine = matchMedia("(hover: hover) and (pointer: fine)").matches;
+
+  // Sparks that burst outward from a point on the screen
+  function burst(x, y, { n = 8, char = "", cls = "" } = {}) {
+    for (let i = 0; i < n; i++) {
+      const s = document.createElement("span");
+      s.className = "burst-dot " + cls + (char ? " burst-char" : "");
+      if (char) s.textContent = char;
+      const a = (Math.PI * 2 * i) / n + Math.random() * 0.5;
+      const d = 40 + Math.random() * 55;
+      s.style.left = x + "px";
+      s.style.top = y + "px";
+      s.style.setProperty("--dx", Math.cos(a) * d + "px");
+      s.style.setProperty("--dy", Math.sin(a) * d + "px");
+      document.body.appendChild(s);
+      setTimeout(() => s.remove(), 1000);
+    }
+  }
+  const centreOf = (el) => { const r = el.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; };
+
+  // 1. Tap anywhere: gold sparkles burst out
+  if (TOUCH.tapBurst) {
+    document.addEventListener("pointerdown", (e) => {
+      if (e.target.closest("input, textarea, select, .opening, .lightbox, .tree-overlay, .music, .music-prompt, #wish-form-wrap")) return;
+      burst(e.clientX, e.clientY, { n: 8 });
+    });
+  }
+
+  // 2. Countdown: tap a number to flip it
+  if (TOUCH.countdownSpin) {
+    document.querySelectorAll(".countdown > div").forEach((box) => {
+      box.addEventListener("click", () => {
+        const num = box.querySelector("strong");
+        num.classList.remove("spin");
+        void num.offsetWidth;
+        num.classList.add("spin");
+        const [x, y] = centreOf(num);
+        burst(x, y, { n: 6 });
+      });
+    });
+  }
+
+  // 3. Wedding date and footer names: tap for hearts
+  if (TOUCH.heartBurst) {
+    document.querySelectorAll(".muh-date, .footer h2").forEach((el) => {
+      el.addEventListener("click", () => {
+        const [x, y] = centreOf(el);
+        burst(x, y, { n: 10, char: "♥", cls: "heart" });
+      });
+    });
+  }
+
+  if (fine) {
+    // 4. Photos tilt toward the mouse
+    if (TOUCH.tilt) {
+      document.querySelectorAll(".couple-photo img, .story-oval img, .vb-media img, .moment-strip img").forEach((img) => {
+        img.addEventListener("pointermove", (e) => {
+          const r = img.getBoundingClientRect();
+          const x = (e.clientX - r.left) / r.width - 0.5;
+          const y = (e.clientY - r.top) / r.height - 0.5;
+          img.style.transform = `perspective(800px) rotateX(${(-y * 10).toFixed(2)}deg) rotateY(${(x * 12).toFixed(2)}deg) scale(1.03)`;
+        });
+        img.addEventListener("pointerleave", () => { img.style.transform = ""; });
+      });
+    }
+
+    // 5. Buttons lean toward the mouse
+    if (TOUCH.magnetic) {
+      document.querySelectorAll(".btn, .couple-btn, .vb-btn").forEach((b) => {
+        b.addEventListener("pointermove", (e) => {
+          const r = b.getBoundingClientRect();
+          const dx = (e.clientX - (r.left + r.width / 2)) * 0.18;
+          const dy = (e.clientY - (r.top + r.height / 2)) * 0.25;
+          b.style.transform = `translate(${dx.toFixed(1)}px, ${dy.toFixed(1)}px)`;
+        });
+        b.addEventListener("pointerleave", () => { b.style.transform = ""; });
+      });
+    }
+
+    // 6. A sparkle trail follows the mouse
+    if (TOUCH.trail) {
+      let last = 0;
+      document.addEventListener("pointermove", (e) => {
+        const now = performance.now();
+        if (now - last < 45) return;
+        last = now;
+        const s = document.createElement("span");
+        s.className = "trail-dot";
+        s.style.left = e.clientX + "px";
+        s.style.top = e.clientY + "px";
+        document.body.appendChild(s);
+        setTimeout(() => s.remove(), 700);
+      });
+    }
+  }
+})();
