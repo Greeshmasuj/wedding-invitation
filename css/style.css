@@ -2489,3 +2489,30 @@ footer.footer::before { background: none !important; content: none !important; }
   background: transparent; color: #f5ebe0; box-shadow: none; transform: none;
 }
 .opening .op-btn:hover, .opening .op-btn:focus-visible { background: #f5ebe0; color: #220d15; transform: none; }
+
+/* ===== Phone fixes (screens up to 600px wide). Desktop is unchanged. ===== */
+@media (max-width: 600px) {
+  /* 1. Footer names on one line */
+  .footer h2 { font-size: clamp(1.35rem, 6.2vw, 2.2rem); white-space: nowrap; }
+
+  /* 2. Cherished Moments: the three photos side by side */
+  .moments { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .moment time { font-size: .55rem; letter-spacing: .12em; margin: 6px 0 2px; }
+  .moment p { font-size: .72rem; margin-top: 6px; }
+
+  /* 3. The Couple: both cards side by side, smaller */
+  #couple .couple-rows { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; max-width: none; }
+  #couple .couple-row, #couple .couple-row.flip { padding: 8px; }
+  #couple .couple-photo img { width: 100%; max-width: none; }
+  #couple .couple-text { margin-top: 10px; }
+  #couple .couple-name { font-size: .78rem; letter-spacing: .08em; }
+  #couple .couple-job { font-size: .48rem; letter-spacing: .18em; margin: 6px 0 8px; }
+  #couple .couple-intro { font-size: .66rem; line-height: 1.35; margin-bottom: 12px; }
+  #couple .couple-btn { font-size: .5rem; letter-spacing: .14em; padding: .45rem .6rem; }
+  /* Show the couple background clearly: lighter wash, full photo area */
+  #couple::before { background-size: cover; background-position: center top; }
+  #couple::after { background: linear-gradient(180deg, rgba(250, 246, 238, .15), rgba(250, 246, 238, .2)); }
+
+  /* 4. Ceremony time on one line */
+  .muh-time { font-size: clamp(1.2rem, 6vw, 2rem); white-space: nowrap; }
+}
