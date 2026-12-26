@@ -2528,3 +2528,13 @@ footer.footer::before { background: none !important; content: none !important; }
     background: linear-gradient(180deg, rgba(250, 246, 238, .55), rgba(250, 246, 238, .6)), url("../assets/bg_couple.jpg") center / cover no-repeat;
   }
 }
+
+/* ===== Phone only (up to 600px): Cherished Moments as a three-panel strip, like m_7.jpg ===== */
+.phone-only { display: none; }
+@media (max-width: 600px) {
+  #moments { background: #faf6ee; background-image: none; }
+  .moments { gap: 2px; }
+  .moment .ph, .moment img { border-radius: 0; }
+  .moment-strip.phone-only { display: block; margin: 14px 0 0; }
+  .moment-strip img { display: block; width: 100%; height: auto; }
+}
