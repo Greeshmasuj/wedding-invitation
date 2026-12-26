@@ -216,23 +216,6 @@ function firework(x, y, n = 18) {
 (function continueFlow() {
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  // Timeline: the years appear one by one as it comes into view
-  const tl = document.getElementById("timeline");
-  if (tl) {
-    const items = [...tl.querySelectorAll(".tl-item")];
-    const play = () => {
-      tl.classList.add("on");
-      items.forEach((it, i) => setTimeout(() => it.classList.add("on"), 600 + i * 650));
-    };
-    if (reduced) { tl.classList.add("on"); items.forEach((it) => it.classList.add("on")); }
-    else if ("IntersectionObserver" in window) {
-      const io2 = new IntersectionObserver((en) => {
-        if (en[0].isIntersecting) { play(); io2.disconnect(); }
-      }, { threshold: 0.25 });
-      io2.observe(tl);
-    } else play();
-  }
-
   // Transition effects for each continue button
   function runFx(type, done) {
     const wrap = document.createElement("div");
@@ -283,6 +266,57 @@ function firework(x, y, n = 18) {
       return finish(1500);
     }
     return finish(0);
+  }
+
+  /* ---------- Our story film: plays once, after the time travel ---------- */
+  const SCENES = [
+    { y: "2019", t: "First meet", s: "", b: 0 },
+    { y: "2020", t: "Family friends", s: "", b: 1 },
+    { y: "2021", t: "Talking it through", s: "Clearing every doubt, and questions about studies and career", b: 2 },
+    { y: "2022", t: "Opened up", s: "", b: 3 },
+    { y: "2023", t: "Family accepted", s: "", b: 0 },
+    { y: "2024", t: "The long-distance journey begins", s: "", b: 1 },
+    { y: "2025", t: "Working for our future", s: "Far apart, held together by calls and chats", b: 2 },
+    { y: "2026", t: "The marriage is fixed", s: "", b: 3 },
+    { y: "2027", t: "Finally together", s: "From family friends to forever", b: 4 },
+  ];
+  const SCENE_MS = 2800;
+  const screen = document.getElementById("sf-screen");
+  const goWrap = document.querySelector(".sf-go");
+  let sceneTimer = null, current = -1;
+
+  function showScene(i) {
+    clearTimeout(sceneTimer);
+    if (i >= SCENES.length) { goWrap && goWrap.classList.add("show"); return; }
+    current = i;
+    const s = SCENES[i];
+    screen.innerHTML = `
+      <div class="sf-scene sf-b${s.b}">
+        <div class="sf-year">${s.y}</div>
+        <div class="sf-title">${s.t}</div>
+        ${s.s ? `<p class="sf-text">${s.s}</p>` : ""}
+        <span class="sf-bar" style="animation-duration:${SCENE_MS}ms"></span>
+      </div>`;
+    requestAnimationFrame(() => screen.querySelector(".sf-scene").classList.add("on"));
+    sceneTimer = setTimeout(() => showScene(i + 1), SCENE_MS);
+  }
+  function playFilm() {
+    if (reduced) { screen.innerHTML = `<div class="sf-scene sf-b4 on"><div class="sf-year">2027</div><div class="sf-title">Finally together</div><p class="sf-text">From family friends to forever</p></div>`; goWrap && goWrap.classList.add("show"); return; }
+    showScene(0);
+  }
+  // Tap the film to skip to the next scene
+  screen && screen.addEventListener("click", () => { if (current >= 0 && current < SCENES.length) showScene(current + 1); });
+
+  // When the visitor reaches Our Story: travel back to 2019, then the film plays
+  const storySec = document.getElementById("story");
+  if (storySec && screen) {
+    let played = false;
+    const start = () => { if (played) return; played = true; runFx("timetravel", playFilm); };
+    if (reduced) start();
+    else if ("IntersectionObserver" in window) {
+      const io3 = new IntersectionObserver((en) => { if (en[0].isIntersecting) { start(); io3.disconnect(); } }, { threshold: 0.35 });
+      io3.observe(storySec);
+    }
   }
 
   document.addEventListener("click", (e) => {

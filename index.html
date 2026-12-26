@@ -20,7 +20,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Manrope:wght@400;500;600;700&family=Great+Vibes&family=Cinzel:wght@400;600;700&family=Abril+Fatface&family=Rozha+One&family=Cinzel+Decorative:wght@400;700&family=Alice&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=58">
+  <link rel="stylesheet" href="css/style.css?v=59">
 </head>
 <body>
   <div class="progress" aria-hidden="true"></div>
@@ -71,7 +71,6 @@
         <div><strong id="cd-secs">00</strong><small>Secs</small></div>
       </div>
       <p class="count-date" data-bind="wedding.dateText"></p>
-      <div class="go-wrap"><button class="go-btn" type="button" data-next="#story" data-fx="timetravel">Travel back to where it began</button></div>
     </section>
 
     <!-- Venue details band: photo and details, modelled on the venue card design -->
@@ -81,22 +80,14 @@
         <div class="story-oval">
           <img src="assets/us.jpg" alt="The couple together" loading="lazy" width="900" height="1200">
         </div>
+      <div class="story-film" id="story-film" aria-label="Our story in pictures">
+        <div class="sf-screen" id="sf-screen" title="Tap to skip ahead"></div>
+      </div>
+      <div class="go-wrap sf-go"><button class="go-btn" type="button" data-next="#couple" data-fx="hearts">Meet the couple</button></div>
         <div class="story-text-block">
           <p class="story-text">We met in a way we still find hard to believe, and from that first conversation, we knew something special was beginning. Now, after years of shared laughter, adventures, and everyday moments, we're excited to celebrate our next chapter with the people who matter most to us.</p>
         </div>
       </div>
-      <div class="timeline" id="timeline" aria-label="Our journey, year by year">
-        <div class="tl-item"><span class="tl-year">2019</span><p class="tl-text"><strong>First meet</strong></p></div>
-        <div class="tl-item"><span class="tl-year">2020</span><p class="tl-text"><strong>Family friends</strong></p></div>
-        <div class="tl-item"><span class="tl-year">2021</span><p class="tl-text"><strong>Talking it through</strong><br>Clearing every doubt, and questions about studies and career</p></div>
-        <div class="tl-item"><span class="tl-year">2022</span><p class="tl-text"><strong>Opened up</strong></p></div>
-        <div class="tl-item"><span class="tl-year">2023</span><p class="tl-text"><strong>Family accepted</strong></p></div>
-        <div class="tl-item"><span class="tl-year">2024</span><p class="tl-text"><strong>The long-distance journey begins</strong></p></div>
-        <div class="tl-item"><span class="tl-year">2025</span><p class="tl-text"><strong>Working for our future</strong><br>Far apart, held together by calls and chats</p></div>
-        <div class="tl-item"><span class="tl-year">2026</span><p class="tl-text"><strong>The marriage is fixed</strong></p></div>
-        <div class="tl-item tl-last"><span class="tl-year">2027</span><p class="tl-text"><strong>Finally together</strong></p></div>
-      </div>
-      <div class="go-wrap"><button class="go-btn" type="button" data-next="#couple" data-fx="hearts">Meet the couple</button></div>
     </section>
 
     <section class="scroll-section" id="couple" aria-labelledby="couple-title">
@@ -105,7 +96,6 @@
         <h2 class="display couple-title" id="couple-title"><em class="script">The</em> Couple</h2>
         <div class="couple-rows" id="couple-cards"></div>
       </div>
-      <div class="go-wrap"><button class="go-btn" type="button" data-next="#muhurtham" data-fx="ring">Our wedding day</button></div>
     </section>
 
     <!-- Muhurtham band: same layout as the countdown band, with muhurtham.jpg -->
@@ -114,7 +104,6 @@
       <p class="muh-date" data-bind="wedding.dateText"></p>
       <p class="muh-time" data-bind="wedding.timeText"></p>
       <p class="muh-note" data-bind="wedding.welcomeText"></p>
-      <div class="go-wrap"><button class="go-btn" type="button" data-next="#venue-details" data-fx="ring">Find the venue</button></div>
     </section>
 
 
@@ -151,7 +140,6 @@
           <img src="assets/moments/m_7.jpg" alt="Three black and white photos of the couple together" loading="lazy" width="1280" height="720">
         </figure>
       </div>
-      <div class="go-wrap"><button class="go-btn" type="button" data-next="#ashirvadh" data-fx="ribbon">Send your blessings</button></div>
     </section>
 
 
@@ -243,6 +231,6 @@
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
   <script src="js/app.js?v=20" defer></script>
   <script src="js/music.js?v=3" defer></script>
-  <script src="js/extras.js?v=6" defer></script>
+  <script src="js/extras.js?v=7" defer></script>
 </body>
 </html>
