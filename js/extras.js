@@ -113,7 +113,7 @@
   if (TOUCH.tapBurst) {
     document.addEventListener("pointerdown", (e) => {
       if (e.target.closest("input, textarea, select, .opening, .lightbox, .tree-overlay, .music, .music-prompt, #wish-form-wrap")) return;
-      burst(e.clientX, e.clientY, { n: 8 });
+      firework(e.clientX, e.clientY);
     });
   }
 
@@ -184,4 +184,115 @@
       });
     }
   }
+})();
+
+
+/* ==============================================================
+   Fireworks, transitions, the timeline and the continue buttons.
+   ============================================================== */
+const COLOURS = ["#f7d98b", "#e8c46a", "#fff3c4", "#e88a9a", "#c9a24a", "#f5efe2"];
+function firework(x, y, n = 18) {
+  const core = document.createElement("span");
+  core.className = "fw-core";
+  core.style.left = x + "px";
+  core.style.top = y + "px";
+  document.body.appendChild(core);
+  setTimeout(() => core.remove(), 500);
+  for (let i = 0; i < n; i++) {
+    const p = document.createElement("span");
+    p.className = "fw-p";
+    const a = (Math.PI * 2 * i) / n + Math.random() * 0.3;
+    const d = 60 + Math.random() * 70;
+    p.style.left = x + "px";
+    p.style.top = y + "px";
+    p.style.setProperty("--c", COLOURS[i % COLOURS.length]);
+    p.style.setProperty("--dx", Math.cos(a) * d + "px");
+    p.style.setProperty("--dy", Math.sin(a) * d + "px");
+    document.body.appendChild(p);
+    setTimeout(() => p.remove(), 1100);
+  }
+}
+
+(function continueFlow() {
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // Timeline: the years appear one by one as it comes into view
+  const tl = document.getElementById("timeline");
+  if (tl) {
+    const items = [...tl.querySelectorAll(".tl-item")];
+    const play = () => {
+      tl.classList.add("on");
+      items.forEach((it, i) => setTimeout(() => it.classList.add("on"), 600 + i * 650));
+    };
+    if (reduced) { tl.classList.add("on"); items.forEach((it) => it.classList.add("on")); }
+    else if ("IntersectionObserver" in window) {
+      const io2 = new IntersectionObserver((en) => {
+        if (en[0].isIntersecting) { play(); io2.disconnect(); }
+      }, { threshold: 0.25 });
+      io2.observe(tl);
+    } else play();
+  }
+
+  // Transition effects for each continue button
+  function runFx(type, done) {
+    const wrap = document.createElement("div");
+    wrap.className = "fx fx-" + type;
+    document.body.appendChild(wrap);
+    const finish = (ms) => setTimeout(() => { wrap.remove(); done(); }, ms);
+
+    if (type === "fireworks") {
+      let k = 0;
+      const t = setInterval(() => {
+        firework(innerWidth * (0.15 + Math.random() * 0.7), innerHeight * (0.12 + Math.random() * 0.45), 22);
+        if (++k >= 6) clearInterval(t);
+      }, 260);
+      return finish(2000);
+    }
+    if (type === "timetravel") {
+      const years = [2027, 2026, 2025, 2024, 2023, 2022, 2021, 2020, 2019];
+      const num = document.createElement("div");
+      num.className = "fx-year";
+      const note = document.createElement("p");
+      note.className = "fx-note";
+      note.textContent = "Where our story began";
+      wrap.append(num, note);
+      years.forEach((y, i) => setTimeout(() => {
+        num.textContent = y;
+        num.classList.remove("pulse"); void num.offsetWidth; num.classList.add("pulse");
+      }, i * 170));
+      setTimeout(() => note.classList.add("show"), years.length * 170 + 150);
+      return finish(years.length * 170 + 1500);
+    }
+    if (type === "hearts") {
+      for (let i = 0; i < 18; i++) {
+        const h = document.createElement("span");
+        h.className = "fx-heart";
+        h.textContent = "♥";
+        h.style.left = Math.random() * 100 + "%";
+        h.style.fontSize = (14 + Math.random() * 16) + "px";
+        h.style.animationDelay = (Math.random() * 0.8).toFixed(2) + "s";
+        h.style.animationDuration = (1.6 + Math.random() * 1).toFixed(2) + "s";
+        wrap.appendChild(h);
+      }
+      return finish(2600);
+    }
+    if (type === "ring") { wrap.appendChild(Object.assign(document.createElement("div"), { className: "fx-ring" })); return finish(1300); }
+    if (type === "flash") { wrap.appendChild(Object.assign(document.createElement("div"), { className: "fx-flash" })); return finish(950); }
+    if (type === "ribbon") {
+      for (let i = 0; i < 3; i++) wrap.appendChild(Object.assign(document.createElement("div"), { className: "fx-line" }));
+      return finish(1500);
+    }
+    return finish(0);
+  }
+
+  document.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-next]");
+    if (!b || b.dataset.busy) return;
+    e.preventDefault();
+    const target = document.querySelector(b.dataset.next);
+    const go = () => { if (target) target.scrollIntoView({ behavior: "smooth", block: "start" }); delete b.dataset.busy; };
+    b.dataset.busy = "1";
+    if (reduced) return go();
+    runFx(b.dataset.fx || "ring", go);
+  });
 })();
