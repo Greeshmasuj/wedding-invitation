@@ -2542,3 +2542,64 @@ footer.footer::before { background: none !important; content: none !important; }
 /* ===== Cherished Moments: the m_7 strip, shown on phone and desktop ===== */
 .moment-strip { margin: clamp(28px, 5vh, 48px) auto 0; max-width: 1000px; }
 .moment-strip img { display: block; width: 100%; height: auto; border-radius: 0; }
+
+/* ===== Extra interactive motion (all screens; turned off for reduced motion) ===== */
+/* Ripple on press */
+.btn, .couple-btn, .vb-btn, .scroll-btn, .op-btn { position: relative; overflow: hidden; }
+.ripple {
+  position: absolute; border-radius: 50%; pointer-events: none;
+  background: rgba(255, 255, 255, .45); transform: scale(0); animation: ripple .6s ease-out forwards;
+}
+@keyframes ripple { to { transform: scale(3.2); opacity: 0; } }
+
+/* Story photo: a slow dashed gold ring turns around the oval */
+.story-oval { position: relative; }
+.story-oval::before {
+  content: ""; position: absolute; inset: -12px; border-radius: inherit; pointer-events: none;
+  border: 1px dashed rgba(184, 134, 47, .55); animation: spin-slow 30s linear infinite;
+}
+@keyframes spin-slow { to { transform: rotate(360deg); } }
+
+/* Cherished Moments strip: a light shine sweeps across every few seconds */
+.moment-strip { position: relative; overflow: hidden; }
+.moment-strip::after {
+  content: ""; position: absolute; top: 0; bottom: 0; left: -60%; width: 40%; pointer-events: none;
+  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, .4), transparent);
+  transform: skewX(-20deg); animation: shine 5s ease-in-out 1s infinite;
+}
+@keyframes shine { 0% { left: -60%; } 45%, 100% { left: 120%; } }
+
+/* Countdown boxes lift on hover or tap */
+.countdown > div { transition: transform .3s ease; }
+.countdown > div:hover, .countdown > div:active { transform: translateY(-5px); }
+
+/* Footer links: a gold line draws under each link on hover */
+.footer nav a { position: relative; }
+.footer nav a::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: -4px; height: 1px;
+  background: #e8c46a; transform: scaleX(0); transform-origin: left; transition: transform .35s ease;
+}
+.footer nav a:hover::after, .footer nav a:focus-visible::after { transform: scaleX(1); }
+
+/* Ceremony heading: a soft gold glow pulses */
+.muh-heading { animation: glow-text 3.6s ease-in-out infinite; }
+@keyframes glow-text {
+  0%, 100% { text-shadow: 0 0 0 rgba(232, 196, 106, 0); }
+  50% { text-shadow: 0 0 22px rgba(232, 196, 106, .55); }
+}
+
+/* Couple cards: a spotlight follows the mouse (mouse users only) */
+@media (hover: hover) and (pointer: fine) {
+  .couple-row { position: relative; }
+  .couple-row::after {
+    content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 2; opacity: 0;
+    background: radial-gradient(circle 170px at var(--mx, -999px) var(--my, -999px), rgba(201, 162, 74, .2), transparent 70%);
+    transition: opacity .4s ease;
+  }
+  .couple-row:hover::after { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .story-oval::before, .moment-strip::after, .muh-heading { animation: none !important; }
+  .ripple { display: none; }
+}
