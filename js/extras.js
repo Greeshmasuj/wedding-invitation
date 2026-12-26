@@ -268,55 +268,138 @@ function firework(x, y, n = 18) {
     return finish(0);
   }
 
-  /* ---------- Our story film: plays once, after the time travel ---------- */
-  const SCENES = [
-    { y: "2019", t: "First meet", s: "", b: 0 },
-    { y: "2020", t: "Family friends", s: "", b: 1 },
-    { y: "2021", t: "Talking it through", s: "Clearing every doubt, and questions about studies and career", b: 2 },
-    { y: "2022", t: "Opened up", s: "", b: 3 },
-    { y: "2023", t: "Family accepted", s: "", b: 0 },
-    { y: "2024", t: "The long-distance journey begins", s: "", b: 1 },
-    { y: "2025", t: "Working for our future", s: "Far apart, held together by calls and chats", b: 2 },
-    { y: "2026", t: "The marriage is fixed", s: "", b: 3 },
-    { y: "2027", t: "Finally together", s: "From family friends to forever", b: 4 },
-  ];
-  const SCENE_MS = 2800;
-  const screen = document.getElementById("sf-screen");
-  const goWrap = document.querySelector(".sf-go");
-  let sceneTimer = null, current = -1;
+  /* ---------- Our story film: a video in a full-screen screen ---------- */
+  const FILM_SRC = "assets/story-film.mp4";
 
-  function showScene(i) {
-    clearTimeout(sceneTimer);
-    if (i >= SCENES.length) { goWrap && goWrap.classList.add("show"); return; }
-    current = i;
-    const s = SCENES[i];
-    screen.innerHTML = `
-      <div class="sf-scene sf-b${s.b}">
-        <div class="sf-year">${s.y}</div>
-        <div class="sf-title">${s.t}</div>
-        ${s.s ? `<p class="sf-text">${s.s}</p>` : ""}
-        <span class="sf-bar" style="animation-duration:${SCENE_MS}ms"></span>
+  function openFilm() {
+    const scr = document.createElement("div");
+    scr.className = "film-screen";
+    scr.setAttribute("role", "dialog");
+    scr.setAttribute("aria-label", "Our story film");
+    scr.innerHTML = `
+      <video class="film-video" src="${FILM_SRC}" playsinline muted preload="auto"></video>
+      <button class="film-close" type="button" aria-label="Close film">&times;</button>
+      <button class="film-skip" type="button">Skip</button>
+      <div class="film-end">
+        <p class="film-end-line">Finally together</p>
+        <button class="go-btn" type="button" data-next="#couple" data-fx="hearts">Meet the couple</button>
       </div>`;
-    requestAnimationFrame(() => screen.querySelector(".sf-scene").classList.add("on"));
-    sceneTimer = setTimeout(() => showScene(i + 1), SCENE_MS);
+    document.body.appendChild(scr);
+    document.body.style.overflow = "hidden";
+    const video = scr.querySelector(".film-video");
+    const endBox = scr.querySelector(".film-end");
+    const skipBtn = scr.querySelector(".film-skip");
+    const onKey = (e) => { if (e.key === "Escape") close(); };
+    const close = () => {
+      video.pause();
+      scr.classList.remove("on");
+      document.removeEventListener("keydown", onKey);
+      document.body.style.overflow = "";
+      setTimeout(() => scr.remove(), 500);
+    };
+    const finish = () => { skipBtn.hidden = true; endBox.classList.add("show"); };
+    document.addEventListener("keydown", onKey);
+    scr.querySelector(".film-close").addEventListener("click", close);
+    // Tap the film to pause or play it
+    video.addEventListener("click", () => { if (video.paused) video.play(); else video.pause(); });
+    skipBtn.addEventListener("click", (e) => { e.stopPropagation(); video.pause(); finish(); });
+    video.addEventListener("ended", finish);
+    video.addEventListener("error", finish);
+    // The Meet button closes the film; the shared handler below scrolls to the couple
+    endBox.querySelector(".go-btn").addEventListener("click", close);
+    requestAnimationFrame(() => scr.classList.add("on"));
+    // The film is muted, so it can start without a fresh tap
+    const p = video.play();
+    if (p && p.catch) p.catch(finish);
   }
-  function playFilm() {
-    if (reduced) { screen.innerHTML = `<div class="sf-scene sf-b4 on"><div class="sf-year">2027</div><div class="sf-title">Finally together</div><p class="sf-text">From family friends to forever</p></div>`; goWrap && goWrap.classList.add("show"); return; }
-    showScene(0);
-  }
-  // Tap the film to skip to the next scene
-  screen && screen.addEventListener("click", () => { if (current >= 0 && current < SCENES.length) showScene(current + 1); });
 
-  // When the visitor reaches Our Story: travel back to 2019, then the film plays
-  const storySec = document.getElementById("story");
-  if (storySec && screen) {
-    let played = false;
-    const start = () => { if (played) return; played = true; runFx("timetravel", playFilm); };
-    if (reduced) start();
-    else if ("IntersectionObserver" in window) {
-      const io3 = new IntersectionObserver((en) => { if (en[0].isIntersecting) { start(); io3.disconnect(); } }, { threshold: 0.35 });
-      io3.observe(storySec);
-    }
+  // "Click here to see where it began": time travel to 2019, then the film
+  const seeBegan = document.getElementById("see-began");
+  if (seeBegan) {
+    seeBegan.addEventListener("click", () => {
+      if (seeBegan.dataset.busy) return;
+      seeBegan.dataset.busy = "1";
+      const go = () => { delete seeBegan.dataset.busy; openFilm(); };
+      if (reduced) go(); else runFx("timetravel", go);
+    });
+  }
+
+  /* ---------- Venue: pop-up that opens the memories page ---------- */
+  const STORY_TEXT = "We met in a way we still find hard to believe, and from that first conversation, we knew something special was beginning. Now, after years of shared laughter, adventures, and everyday moments, we're excited to celebrate our next chapter with the people who matter most to us.";
+
+  function openMemories() {
+    const page = document.createElement("div");
+    page.className = "memories";
+    page.setAttribute("role", "dialog");
+    page.setAttribute("aria-label", "Our cherished moments");
+    page.innerHTML = `
+      <button class="memories-close" type="button" aria-label="Close">&times;</button>
+      <div class="memories-inner">
+        <p class="kicker">Memories</p>
+        <h2 class="memories-title">Cherished Moments</h2>
+        <img class="memories-photo" src="assets/moments/m_7.jpg" alt="Cherished moments of the couple" width="1200" height="800">
+        <p class="memories-text" id="memories-text"></p>
+      </div>`;
+    document.body.appendChild(page);
+    document.body.style.overflow = "hidden";
+    let typeTimer = null;
+    const onKey = (e) => { if (e.key === "Escape") close(); };
+    const close = () => {
+      clearTimeout(typeTimer);
+      page.classList.remove("on");
+      document.removeEventListener("keydown", onKey);
+      document.body.style.overflow = "";
+      setTimeout(() => page.remove(), 500);
+    };
+    document.addEventListener("keydown", onKey);
+    page.querySelector(".memories-close").addEventListener("click", close);
+    requestAnimationFrame(() => page.classList.add("on"));
+
+    // Typewriter: the Our Story description, one letter at a time
+    const out = page.querySelector("#memories-text");
+    if (reduced) { out.textContent = STORY_TEXT; return; }
+    out.classList.add("typing");
+    let i = 0;
+    const step = () => {
+      out.textContent = STORY_TEXT.slice(0, ++i);
+      if (i < STORY_TEXT.length) typeTimer = setTimeout(step, 32);
+      else out.classList.remove("typing");
+    };
+    typeTimer = setTimeout(step, 600);
+  }
+
+  function showVenuePop() {
+    const pop = document.createElement("div");
+    pop.className = "venue-pop";
+    pop.innerHTML = `
+      <div class="venue-pop-card" role="dialog" aria-label="See our cherished moments">
+        <p class="kicker">Memories</p>
+        <h3 class="venue-pop-title">Our cherished moments</h3>
+        <p class="venue-pop-text">Take a look at the moments we have shared.</p>
+        <button class="go-btn venue-pop-go" type="button">See our cherished moments</button>
+        <button class="venue-pop-later" type="button">Maybe later</button>
+      </div>`;
+    document.body.appendChild(pop);
+    const onKey = (e) => { if (e.key === "Escape") close(); };
+    const close = () => {
+      pop.classList.remove("on");
+      document.removeEventListener("keydown", onKey);
+      setTimeout(() => pop.remove(), 400);
+    };
+    document.addEventListener("keydown", onKey);
+    pop.querySelector(".venue-pop-later").addEventListener("click", close);
+    pop.querySelector(".venue-pop-go").addEventListener("click", () => { close(); setTimeout(openMemories, 250); });
+    pop.addEventListener("click", (e) => { if (e.target === pop) close(); });
+    requestAnimationFrame(() => pop.classList.add("on"));
+  }
+
+  // Show the pop-up once, when the visitor scrolls to the venue
+  const venueSec = document.getElementById("venue-details");
+  if (venueSec && "IntersectionObserver" in window) {
+    const ioV = new IntersectionObserver((en) => {
+      if (en[0].isIntersecting) { ioV.disconnect(); setTimeout(showVenuePop, 700); }
+    }, { threshold: 0, rootMargin: "0px 0px -35% 0px" });
+    ioV.observe(venueSec);
   }
 
   document.addEventListener("click", (e) => {
