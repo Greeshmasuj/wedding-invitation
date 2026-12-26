@@ -2516,3 +2516,15 @@ footer.footer::before { background: none !important; content: none !important; }
   /* 4. Ceremony time on one line */
   .muh-time { font-size: clamp(1.2rem, 6vw, 2rem); white-space: nowrap; }
 }
+
+/* ===== Phone only (up to 600px): swap the backgrounds of The Couple and Cherished Moments ===== */
+@media (max-width: 600px) {
+  /* The Couple: plain ivory, no photo */
+  #couple { background: #faf6ee; }
+  #couple::before, #couple::after { display: none; }
+
+  /* Cherished Moments: the couple background photo, with a light wash so the photos and text stay clear */
+  #moments {
+    background: linear-gradient(180deg, rgba(250, 246, 238, .55), rgba(250, 246, 238, .6)), url("../assets/bg_couple.jpg") center / cover no-repeat;
+  }
+}
