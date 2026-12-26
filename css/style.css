@@ -2652,19 +2652,21 @@ body.intro-pending .hero *, body.intro-pending .hero *::before, body.intro-pendi
   .opening.split { transform: translateY(-100%); }
 }
 
-/* Home names: hidden until the opening lifts, then each letter rises in, flips and flashes gold.
-   Letters are visible by default, so the names can never stay invisible. */
+/* Home names: hidden until the opening lifts, then each name zooms out and settles into place, one after another.
+   Overrides the older name rules above, which left the names at opacity 0. */
 body.intro-pending .hero .names { visibility: hidden; }
-.hero .names > span { animation: none; }
-.hero .names .ch { display: inline-block; transform-origin: 50% 100%; }
-body:not(.intro-pending) .hero .names .ch {
-  animation: ch-in 1s cubic-bezier(.22, 1, .36, 1) both;
-  animation-delay: calc(.5s + var(--i) * 70ms);
+.hero .names > span, .hero .names > span:nth-child(n) { display: inline-block; opacity: 1; filter: none; transform: none; animation: none; }
+body:not(.intro-pending) .hero .names > span:nth-child(n) {
+  animation: name-zoom 1.5s cubic-bezier(.22, 1, .36, 1) both;
 }
-@keyframes ch-in {
-  0% { opacity: 0; transform: translateY(.45em) rotateX(-80deg); filter: blur(6px); text-shadow: 0 0 0 transparent; }
-  60% { opacity: 1; text-shadow: 0 0 22px rgba(255, 200, 90, .9); }
-  100% { opacity: 1; transform: none; filter: blur(0); text-shadow: 0 0 10px rgba(255, 170, 60, .35); }
+body:not(.intro-pending) .hero .names > span:nth-child(1) { animation-delay: .5s; }
+body:not(.intro-pending) .hero .names > span:nth-child(2) { animation-delay: .9s; }
+body:not(.intro-pending) .hero .names > span:nth-child(3) { animation-delay: 1.3s; }
+@keyframes name-zoom {
+  0% { opacity: 0; transform: scale(2.2); filter: blur(10px); }
+  60% { opacity: 1; filter: blur(0); }
+  100% { opacity: 1; transform: scale(1); filter: blur(0); }
 }
-@media (prefers-reduced-motion: reduce) { .hero .names .ch { animation: none !important; opacity: 1; } }
+.hero .names .ch { animation: none; opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .hero .names > span { animation: none !important; } body .hero .names { visibility: visible !important; } }
 
