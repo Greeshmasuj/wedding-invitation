@@ -39,3 +39,20 @@
     });
   }
 })();
+
+/* Gold sparkles drifting up over the home photo. They appear after the opening has lifted. */
+(function sparkles() {
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const hero = document.querySelector(".hero");
+  if (!hero) return;
+  for (let i = 0; i < 26; i++) {
+    const s = document.createElement("span");
+    s.className = "spark";
+    s.style.left = Math.random() * 100 + "%";
+    s.style.top = 40 + Math.random() * 60 + "%";
+    s.style.setProperty("--dur", (5 + Math.random() * 5).toFixed(1) + "s");
+    s.style.setProperty("--d", (1.6 + Math.random() * 3).toFixed(1) + "s");
+    s.style.setProperty("--size", (2 + Math.random() * 3).toFixed(1) + "px");
+    hero.appendChild(s);
+  }
+})();

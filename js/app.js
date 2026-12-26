@@ -59,17 +59,21 @@
         </div>
         <button class="op-btn" type="button">Click to open</button>
       </div>`;
+    // Hold the home page animations until the opening lifts away
+    document.body.classList.add("intro-pending");
     document.body.appendChild(op);
     document.body.classList.add("noscroll");
     const btn = op.querySelector(".op-btn");
     btn.focus();
     btn.addEventListener("click", () => {
-      op.classList.add("out");
+      op.classList.add("split");
+      // Home details start rising as the opening lifts
+      setTimeout(() => document.body.classList.remove("intro-pending"), 700);
       document.body.classList.remove("noscroll");
       // A tap allows sound, so the music starts here and keeps playing on every page
       const song = document.getElementById("song");
       if (song) song.play().catch(() => {});
-      setTimeout(() => op.remove(), 1000);
+      setTimeout(() => op.remove(), 2100);
     });
   }
 
