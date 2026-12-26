@@ -1,0 +1,51 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Family</title>
+  <meta name="robots" content="noindex">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Manrope:wght@400;500;600;700&family=Great+Vibes&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css?v=36">
+</head>
+<body class="family-page">
+  <header class="tree-head">
+    <a class="couple-btn" href="index.html#couple">&larr; Back to the couple</a>
+  </header>
+
+  <main class="ft-page">
+    <p class="ft-kicker" id="tree-kicker">The family</p>
+    <h1 class="ft-heading" id="tree-title">Family</h1>
+    <p class="ft-sub" id="tree-parents"></p>
+    <p class="ft-address" id="tree-address"></p>
+    <div class="ftr-tree" id="tree" aria-label="Family members"></div>
+  </main>
+
+  <!-- Floating music controls -->
+  <div class="music" aria-label="Background music">
+    <button class="music-fab" id="music-btn" type="button" aria-label="Play music" aria-pressed="false">
+      <svg class="ico-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
+      <svg class="ico-pause" viewBox="0 0 24 24" aria-hidden="true" hidden><rect x="4" y="9" width="3" height="8" rx="1" fill="currentColor"/><rect x="10.5" y="5" width="3" height="16" rx="1" fill="currentColor"/><rect x="17" y="8" width="3" height="10" rx="1" fill="currentColor"/></svg>
+    </button>
+  </div>
+  <div class="music-prompt" id="music-prompt" hidden>
+    <button id="music-prompt-btn" type="button">Tap to play our song â™ª</button>
+  </div>
+  <audio id="song" src="assets/audio1.mp3" preload="metadata" loop></audio>
+
+  <script src="js/config.js?v=11"></script>
+  <script src="js/tree.js?v=15"></script>
+  <script src="js/music.js?v=3" defer></script>
+  <script>
+    // Opened as a pop-up on the home page: the back link closes it instead of loading the page again
+    if (window.top !== window.self) {
+      document.querySelector(".tree-head a").addEventListener("click", (e) => {
+        e.preventDefault();
+        window.parent.postMessage("close-family-tree", "*");
+      });
+    }
+  </script>
+</body>
+</html>

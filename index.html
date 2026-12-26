@@ -1,0 +1,227 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sujeesh &amp; Greeshma — Wedding</title>
+  <meta name="description" content="Join us for the wedding of Sujeesh and Greeshma on 10 February 2027 at Gardenia Convention Center, Njekkad.">
+  <link rel="canonical" href="https://YOUR-SITE.netlify.app/">
+
+  <!-- Social link previews (WhatsApp, Facebook). Replace the URL and add assets/og-image.jpg -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Sujeesh & Greeshma — Wedding">
+  <meta property="og:description" content="10 February 2027 · Gardenia Convention Center, Njekkad">
+  <meta property="og:url" content="https://YOUR-SITE.netlify.app/">
+  <meta property="og:image" content="https://YOUR-SITE.netlify.app/assets/og-image.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='46' fill='%233a0008'/%3E%3Ctext x='50' y='64' font-size='36' text-anchor='middle' fill='%23e8c46a' font-family='serif'%3ES%26G%3C/text%3E%3C/svg%3E">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Manrope:wght@400;500;600;700&family=Great+Vibes&family=Cinzel:wght@400;600;700&family=Abril+Fatface&family=Rozha+One&family=Cinzel+Decorative:wght@400;700&family=Alice&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css?v=46">
+</head>
+<body>
+  <div class="progress" aria-hidden="true"></div>
+
+  <!-- ============ Top navigation ============ -->
+  <header class="topbar">
+    <nav class="navpill" aria-label="Main navigation">
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Open menu">☰</button>
+      <ul class="menu" id="menu">
+        <li><a href="#muhurtham">Ceremony</a></li>
+        <li><a href="#story">Our Story</a></li>
+        <li><a href="#couple">The Couple</a></li>
+        <li><a href="#venue-details">Venue</a></li>
+        <li><a href="#moments">Moments</a></li>
+        <li><a href="#ashirvadh">Wishes</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="app">
+
+    <!-- ================= HOME ================= -->
+    <section class="scroll-section" id="home" aria-label="Welcome">
+      <div class="hero">
+        <p class="eyebrow-light">Under the blessings of the Almighty</p>
+        <p class="eyebrow-light eyebrow-sub">Together with our families</p>
+        <div class="hero-content">
+          <h1 class="names" aria-label="Sujeesh and Greeshma">
+            <span data-bind="couple.groom.first">Sujeesh</span>
+            <span class="amp" aria-hidden="true">&amp;</span>
+            <span data-bind="couple.bride.first">Greeshma</span>
+          </h1>
+        </div>
+
+        <div class="hero-bottom">
+          <a class="scroll-btn" href="#couple">Scroll to explore</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Countdown band: full-width photo with the live countdown -->
+    <section class="count-band" aria-labelledby="count-title">
+      <p class="count-label" id="count-title">Until the big day</p>
+      <div class="countdown" id="countdown" role="timer" aria-label="Time until the wedding">
+        <div><strong id="cd-days">00</strong><small>Days</small></div>
+        <div><strong id="cd-hours">00</strong><small>Hours</small></div>
+        <div><strong id="cd-mins">00</strong><small>Mins</small></div>
+        <div><strong id="cd-secs">00</strong><small>Secs</small></div>
+      </div>
+      <p class="count-date" data-bind="wedding.dateText"></p>
+    </section>
+
+    <!-- Venue details band: photo and details, modelled on the venue card design -->
+    <section class="scroll-section story-band" id="story" aria-labelledby="story-title">
+      <div class="section story-wrap">
+        <h2 class="story-title" id="story-title">Our story</h2>
+        <div class="story-oval">
+          <img src="assets/us.jpg" alt="The couple together" loading="lazy" width="900" height="1200">
+        </div>
+        <div class="story-text-block">
+          <p class="story-text">We met in a way we still find hard to believe, and from that first conversation, we knew something special was beginning. Now, after years of shared laughter, adventures, and everyday moments, we're excited to celebrate our next chapter with the people who matter most to us.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="scroll-section" id="couple" aria-labelledby="couple-title">
+      <div class="section">
+        <p class="kicker">US</p>
+        <h2 class="display couple-title" id="couple-title"><em class="script">The</em> Couple</h2>
+        <div class="couple-rows" id="couple-cards"></div>
+      </div>
+    </section>
+
+    <!-- Muhurtham band: same layout as the countdown band, with muhurtham.jpg -->
+    <section class="count-band muh-band" id="muhurtham" aria-labelledby="muh-title">
+      <h2 class="count-label muh-heading" id="muh-title">Wedding Ceremony</h2>
+      <p class="muh-date" data-bind="wedding.dateText"></p>
+      <p class="muh-time" data-bind="wedding.timeText"></p>
+      <p class="muh-note" data-bind="wedding.welcomeText"></p>
+    </section>
+
+
+    <!-- ================= OUR STORY =================
+         PLACEHOLDER text: replace the paragraphs below with the couple's own story. -->
+    <!-- ================= OUR STORY =================
+         PLACEHOLDER text: replace the paragraphs below with the couple's own story. -->
+    <section class="venue-band" id="venue-details" aria-labelledby="vb-title">
+      <div class="vb-card">
+        <div class="vb-media">
+          <img src="assets/auditorium.jpg" alt="Auditorium at Gardenia Convention Center" loading="lazy" width="1200" height="800">
+        </div>
+        <div class="vb-text">
+          <p class="vb-script">The Venue</p>
+          <h2 class="vb-title" id="vb-title"><span data-bind="venue.name"></span></h2>
+          <p class="vb-body" data-bind="venue.address"></p>
+          <a class="vb-btn" id="venue-band-maps" href="#venue-details" target="_blank" rel="noopener">Open in Maps</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= BRIDE & GROOM ================= -->
+    
+
+
+    <!-- ================= CHERISHED MOMENTS ================= -->
+    <section class="scroll-section" id="moments" aria-labelledby="moments-title">
+      <div class="section">
+        <p class="kicker">Memories</p>
+        <h2 class="display" id="moments-title"><em class="script">Cherished</em> Moments</h2>
+        <ol class="moments" id="moments-list"></ol>
+      </div>
+    </section>
+
+
+    <!-- ================= ASHIRVADH (GUESTBOOK) ================= -->
+    <section class="scroll-section" id="ashirvadh" aria-labelledby="ashirvadh-title">
+      <div class="section">
+        <h2 class="display ashirvadh-title" id="ashirvadh-title">Blessings &amp; wishes</h2>
+        <p class="section-intro">Your blessings and warm wishes make our union complete.</p>
+        <div class="center">
+          <button class="btn btn-primary" id="show-wish" type="button" aria-expanded="false" aria-controls="wish-form-wrap">Click here to give blessings &amp; wishes</button>
+        </div>
+
+        <p class="demo-note" id="demo-note" hidden>
+          <strong>Demo mode:</strong> messages are saved in this browser only. To share them with everyone, add your Firebase keys in <code>js/config.js</code> (see the README).
+        </p>
+
+        <div class="wish-layout">
+          <div class="wish-form" id="wish-form-wrap" hidden role="dialog" aria-modal="true" aria-label="Send your blessings">
+            <form class="form-card form" id="wish-form" novalidate>
+              <button class="wish-close" id="wish-close" type="button" aria-label="Close the form">&times;</button>
+              <h3>Send your blessings</h3>
+              <div class="row">
+                <label>Your name *
+                  <input name="name" required minlength="2" maxlength="60" autocomplete="name">
+                </label>
+                <label>Relationship to the couple (optional)
+                  <input name="relation" maxlength="60" placeholder="e.g. Cousin, Friend">
+                </label>
+              </div>
+              <label>Your city (optional)
+                <input name="location" maxlength="60">
+              </label>
+              <fieldset style="border:0;padding:0;margin:0;">
+                <legend class="legend" style="font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:8px;">Your presence</legend>
+                <div class="radios">
+                  <label><input type="radio" name="presence" value="Attending in person" checked> Attending in person</label>
+                  <label><input type="radio" name="presence" value="Blessing from afar"> Blessing from afar</label>
+                </div>
+              </fieldset>
+              <label>Your wishes *
+                <textarea name="message" required minlength="5" maxlength="500"></textarea>
+                <span class="hint">Up to 500 characters.</span>
+              </label>
+              <label class="hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
+              <button class="btn btn-primary" type="submit">Send wishes →</button>
+            </form>
+          </div>
+
+          <div>
+            <div class="wish-list-head">
+              <h3>Guestbook</h3>
+              <span class="count" id="wish-count">Loading…</span>
+            </div>
+            <div class="wishes" id="wishes" aria-live="polite"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <p class="kicker">With love &amp; gratitude</p>
+    <h2><span data-bind="couple.groom.first"></span> <span class="amp">&amp;</span> <span data-bind="couple.bride.first"></span></h2>
+    <p class="together">See you on 10 February 2027</p>
+    <nav aria-label="Footer">
+      <a href="#home">Top</a>
+      <a href="#story">Our Story</a>
+      <a href="#couple">The Couple</a>
+      <a href="#ashirvadh">Wishes</a>
+    </nav>
+  </footer>
+
+  <!-- Floating music controls -->
+  <div class="music" aria-label="Background music">
+    <button class="music-fab" id="music-btn" type="button" aria-label="Play music" aria-pressed="false">
+      <svg class="ico-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
+      <svg class="ico-pause" viewBox="0 0 24 24" aria-hidden="true" hidden><rect x="4" y="9" width="3" height="8" rx="1" fill="currentColor"/><rect x="10.5" y="5" width="3" height="16" rx="1" fill="currentColor"/><rect x="17" y="8" width="3" height="10" rx="1" fill="currentColor"/></svg>
+    </button>
+  </div>
+  <div class="music-prompt" id="music-prompt" hidden>
+    <button id="music-prompt-btn" type="button">Tap to play our song ♪</button>
+  </div>
+  <audio id="song" src="assets/audio1.mp3" preload="metadata" loop></audio>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/config.js?v=13"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
+  <script src="js/app.js?v=19" defer></script>
+  <script src="js/music.js?v=3" defer></script>
+</body>
+</html>
