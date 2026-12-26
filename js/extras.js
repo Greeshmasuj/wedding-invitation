@@ -1,4 +1,4 @@
-/* ==============================================================
+﻿/* ==============================================================
    js/extras.js — extra interactive motion (phone, tablet and desktop).
    Turn a feature off by setting its flag to false.
    ============================================================== */
@@ -268,55 +268,113 @@ function firework(x, y, n = 18) {
     return finish(0);
   }
 
-  /* ---------- Our story film: a video in a full-screen screen ---------- */
-  const FILM_SRC = "assets/story-film.mp4";
+  /* ---------- Our story slideshow: opens after the time travel ---------- */
+  const SLIDES = [
+    { img: "assets/slides/s1.jpg", text: "We first met at a wedding, where we were complete strangers to one another." },
+    { img: "assets/slides/s2.jpg", text: "That wedding brought our families together, and we became close family friends." },
+    { img: "assets/slides/s3.jpg", text: "Our conversations about careers and studies grew into a bond of mutual understanding." },
+    { img: "assets/slides/s4.jpg", text: "We opened our hearts, sharing our feelings and our pasts, and came to realize we were meant for each other." },
+    { img: "assets/slides/s5.jpg", text: "Our families welcomed our relationship, and our hearts found a home together." },
+    { img: "assets/slides/s6.jpg", text: "Our long distance journey began when one of us moved abroad for work." },
+    { img: "assets/slides/s7.jpg", text: "We worked hard, overcame challenges, and shared every moment through calls and messages." },
+    { img: "assets/slides/s8.jpg", text: "Our marriage was set right, and we began planning our future together." },
+    { img: null, text: "Here, our journey together begins." },
+  ];
+  const SLIDE_MS = 5000;
 
-  function openFilm() {
+  function openSlideshow() {
     const scr = document.createElement("div");
-    scr.className = "film-screen";
+    scr.className = "slides";
     scr.setAttribute("role", "dialog");
-    scr.setAttribute("aria-label", "Our story film");
+    scr.setAttribute("aria-label", "Our story");
     scr.innerHTML = `
-      <video class="film-video" src="${FILM_SRC}" playsinline muted preload="auto"></video>
-      <button class="film-close" type="button" aria-label="Close film">&times;</button>
-      <button class="film-skip" type="button">Skip</button>
-      <div class="film-end">
-        <p class="film-end-line">Finally together</p>
-      </div>`;
+      <div class="slides-stage"></div>
+      <div class="slides-bar"><span></span></div>
+      <p class="slides-count"></p>
+      <button class="slides-close" type="button" aria-label="Close and go back to our story">&times;</button>
+      <button class="slides-arrow slides-prev" type="button" aria-label="Previous slide">&#8249;</button>
+      <button class="slides-arrow slides-next" type="button" aria-label="Next slide">&#8250;</button>`;
     document.body.appendChild(scr);
     document.body.style.overflow = "hidden";
-    const video = scr.querySelector(".film-video");
-    const endBox = scr.querySelector(".film-end");
-    const skipBtn = scr.querySelector(".film-skip");
-    const onKey = (e) => { if (e.key === "Escape") close(); };
-    const close = () => {
-      video.pause();
-      scr.classList.remove("on");
-      document.removeEventListener("keydown", onKey);
-      document.body.style.overflow = "";
-      setTimeout(() => scr.remove(), 500);
+
+    const stage = scr.querySelector(".slides-stage");
+    const bar = scr.querySelector(".slides-bar span");
+    const count = scr.querySelector(".slides-count");
+    const slides = SLIDES.map((s, i) => {
+      const el = document.createElement("div");
+      el.className = "slide" + (s.img ? "" : " is-end");
+      el.innerHTML = (s.img ? `<div class="slide-img" style="background-image:url('${s.img}')"></div>` : "") +
+        `<p class="slide-cap">${s.text}</p>`;
+      stage.appendChild(el);
+      return el;
+    });
+
+    let idx = -1, timer = null;
+    const onKey = (e) => {
+      if (e.key === "Escape") finish();
+      else if (e.key === "ArrowRight") { manual(); next(); }
+      else if (e.key === "ArrowLeft") { manual(); prev(); }
     };
-    const finish = () => { skipBtn.hidden = true; endBox.classList.add("show"); };
     document.addEventListener("keydown", onKey);
-    scr.querySelector(".film-close").addEventListener("click", close);
-    // Tap the film to pause or play it
-    video.addEventListener("click", () => { if (video.paused) video.play(); else video.pause(); });
-    skipBtn.addEventListener("click", (e) => { e.stopPropagation(); video.pause(); finish(); });
-    video.addEventListener("ended", finish);
-    video.addEventListener("error", finish);
+
+    // Close the slideshow and return to the Our Story section
+    function finish() {
+      clearTimeout(timer);
+      document.removeEventListener("keydown", onKey);
+      scr.classList.remove("on");
+      setTimeout(() => {
+        scr.remove();
+        document.body.style.overflow = "";
+        const story = document.getElementById("story");
+        if (story) story.scrollIntoView({ behavior: "smooth", block: "start" });
+      }, 500);
+    }
+
+    function show(i) {
+      if (i >= SLIDES.length) { finish(); return; }
+      if (i < 0) i = 0;
+      idx = i;
+      slides.forEach((el, n) => el.classList.toggle("on", n === i));
+      count.textContent = `${i + 1} / ${SLIDES.length}`;
+      // Restart the progress bar
+      bar.style.animation = "none"; void bar.offsetWidth;
+      bar.style.animation = `slides-bar ${SLIDE_MS}ms linear forwards`;
+      clearTimeout(timer);
+      if (!reduced) timer = setTimeout(next, SLIDE_MS);
+    }
+    function next() { show(idx + 1); }
+    function prev() { show(idx - 1); }
+    // A manual move stops the auto timer; the slide still shows
+    function manual() { clearTimeout(timer); }
+
+    scr.querySelector(".slides-close").addEventListener("click", finish);
+    scr.querySelector(".slides-next").addEventListener("click", (e) => { e.stopPropagation(); manual(); next(); });
+    scr.querySelector(".slides-prev").addEventListener("click", (e) => { e.stopPropagation(); manual(); prev(); });
+    // Tap the left or right side of the picture to move
+    stage.addEventListener("click", (e) => {
+      manual();
+      if (e.clientX < window.innerWidth / 3) prev(); else next();
+    });
+    // Swipe left or right on phones
+    let sx = null;
+    scr.addEventListener("touchstart", (e) => { sx = e.touches[0].clientX; }, { passive: true });
+    scr.addEventListener("touchend", (e) => {
+      if (sx === null) return;
+      const dx = e.changedTouches[0].clientX - sx; sx = null;
+      if (Math.abs(dx) > 50) { manual(); if (dx < 0) next(); else prev(); }
+    });
+
     requestAnimationFrame(() => scr.classList.add("on"));
-    // The film is muted, so it can start without a fresh tap
-    const p = video.play();
-    if (p && p.catch) p.catch(finish);
+    show(0);
   }
 
-  // "Click here to see where it began": time travel to 2019, then the film
+  // "Click here to see where it began": time travel to 2019, then the slideshow
   const seeBegan = document.getElementById("see-began");
   if (seeBegan) {
     seeBegan.addEventListener("click", () => {
       if (seeBegan.dataset.busy) return;
       seeBegan.dataset.busy = "1";
-      const go = () => { delete seeBegan.dataset.busy; openFilm(); };
+      const go = () => { delete seeBegan.dataset.busy; openSlideshow(); };
       if (reduced) go(); else runFx("timetravel", go);
     });
   }
