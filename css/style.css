@@ -2652,11 +2652,13 @@ body.intro-pending .hero *, body.intro-pending .hero *::before, body.intro-pendi
   .opening.split { transform: translateY(-100%); }
 }
 
-/* Home names: each letter rises in, flips and flashes gold, one after another */
+/* Home names: hidden until the opening lifts, then each letter rises in, flips and flashes gold.
+   Letters are visible by default, so the names can never stay invisible. */
+body.intro-pending .hero .names { visibility: hidden; }
 .hero .names > span { animation: none; }
-.hero .names .ch {
-  display: inline-block; opacity: 0; transform-origin: 50% 100%;
-  animation: ch-in 1s cubic-bezier(.22, 1, .36, 1) forwards;
+.hero .names .ch { display: inline-block; transform-origin: 50% 100%; }
+body:not(.intro-pending) .hero .names .ch {
+  animation: ch-in 1s cubic-bezier(.22, 1, .36, 1) both;
   animation-delay: calc(.5s + var(--i) * 70ms);
 }
 @keyframes ch-in {
