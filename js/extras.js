@@ -270,17 +270,17 @@ function firework(x, y, n = 18) {
 
   /* ---------- Our story slideshow: opens after the time travel ---------- */
   const SLIDES = [
-    { img: "assets/slides/s1.jpg", text: "We first met at a wedding, where we were complete strangers to one another." },
-    { img: "assets/slides/s2.jpg", text: "That wedding brought our families together, and we became close family friends." },
-    { img: "assets/slides/s3.jpg", text: "Our conversations about careers and studies grew into a bond of mutual understanding." },
-    { img: "assets/slides/s4.jpg", text: "We opened our hearts, sharing our feelings and our pasts, and came to realize we were meant for each other." },
-    { img: "assets/slides/s5.jpg", text: "Our families welcomed our relationship, and our hearts found a home together." },
-    { img: "assets/slides/s6.jpg", text: "Our long distance journey began when one of us moved abroad for work." },
-    { img: "assets/slides/s7.jpg", text: "We worked hard, overcame challenges, and shared every moment through calls and messages." },
-    { img: "assets/slides/s8.jpg", text: "Our marriage was set right, and we began planning our future together." },
+    { img: "assets/slides/s1.jpg", text: "We first met at a wedding." },
+    { img: "assets/slides/s2.jpg", text: "That wedding brought our families together." },
+    { img: "assets/slides/s3.jpg", text: "Our talks grew into a bond of understanding." },
+    { img: "assets/slides/s4.jpg", text: "We opened our hearts to each other." },
+    { img: "assets/slides/s5.jpg", text: "Our families welcomed our love." },
+    { img: "assets/slides/s6.jpg", text: "Our long-distance journey began." },
+    { img: "assets/slides/s7.jpg", text: "Calls and messages carried us through." },
+    { img: "assets/slides/s8.jpg", text: "Our marriage was set. Our future began." },
     { img: null, text: "Here, our journey together begins." },
   ];
-  const SLIDE_MS = 5000;
+  const SLIDE_MS = 2300;
 
   function openSlideshow() {
     const scr = document.createElement("div");
@@ -288,16 +288,20 @@ function firework(x, y, n = 18) {
     scr.setAttribute("role", "dialog");
     scr.setAttribute("aria-label", "Our story");
     scr.innerHTML = `
-      <div class="slides-stage"></div>
-      <div class="slides-bar"><span></span></div>
-      <p class="slides-count"></p>
-      <button class="slides-close" type="button" aria-label="Close and go back to our story">&times;</button>
-      <button class="slides-arrow slides-prev" type="button" aria-label="Previous slide">&#8249;</button>
-      <button class="slides-arrow slides-next" type="button" aria-label="Next slide">&#8250;</button>`;
+      <div class="slides-card">
+        <div class="slides-stage"></div>
+        <div class="slides-bar"><span></span></div>
+        <p class="slides-count"></p>
+        <button class="slides-close" type="button" aria-label="Close and go back to our story">&times;</button>
+        <button class="slides-arrow slides-prev" type="button" aria-label="Previous slide">&#8249;</button>
+        <button class="slides-arrow slides-next" type="button" aria-label="Next slide">&#8250;</button>
+      </div>`;
     document.body.appendChild(scr);
     document.body.style.overflow = "hidden";
 
     const stage = scr.querySelector(".slides-stage");
+    // Tapping the dark area outside the card closes it
+    scr.addEventListener("click", (e) => { if (e.target === scr) finish(); });
     const bar = scr.querySelector(".slides-bar span");
     const count = scr.querySelector(".slides-count");
     const slides = SLIDES.map((s, i) => {
